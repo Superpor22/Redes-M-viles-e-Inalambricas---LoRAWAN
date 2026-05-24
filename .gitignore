@@ -1,0 +1,35 @@
+# Ficheros IQ temporales generados durante runtime
+iq/_send_*.iq
+iq/_send_*.bin
+iq/_rx_*.raw
+iq/*.tmp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# PlatformIO (firmware TTGO)
+src/ttgo_firmware/.pio/
+src/ttgo_firmware/.pioenvs/
+src/ttgo_firmware/.piolibdeps/
+
+# ChirpStack runtime (datos persistentes Docker)
+src/chirpstack/postgres-data/
+src/chirpstack/redis-data/
+src/chirpstack/lorawan-devices/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Credenciales (NO subir keys reales al repo)
+**/credentials.local
+**/secrets.toml

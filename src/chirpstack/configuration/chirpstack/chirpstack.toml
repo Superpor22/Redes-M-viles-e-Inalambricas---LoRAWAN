@@ -1,0 +1,56 @@
+# ChirpStack Network Server configuration (v4)
+# https://www.chirpstack.io/docs/chirpstack/configuration.html
+
+[general]
+# ChirpStack log_level: 0=panic 1=fatal 2=error 3=warning 4=info 5=debug.
+# Subido a 5 para diagnosticar "Connection refused" del cliente Redis.
+log_level = 5
+
+# PostgreSQL
+[postgresql]
+dsn = "postgres://chirpstack:chirpstack@postgres/chirpstack?sslmode=disable"
+max_open_connections = 10
+min_idle_connections = 0
+
+# Redis
+[redis]
+url = "redis://redis:6379"
+
+# Network Server — EU868
+[network]
+net_id = "000000"
+enabled_regions = ["eu868"]
+
+  [network.bands.eu868]
+  enabled = true
+
+# Join Server (embedded)
+[join_server]
+  [join_server.default]
+
+# Gateway stats
+[gateway.stats]
+timezone = "Europe/Madrid"
+
+# MQTT integration
+[integration.mqtt]
+server = "tcp://mosquitto:1883"
+json = true
+event_topic_template = "eu868/gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+state_topic_template = "eu868/gateway/{{ .GatewayID }}/state/{{ .StateType }}"
+command_topic_template = "eu868/gateway/{{ .GatewayID }}/command/#"
+
+# API / Web UI
+[api]
+bind = "0.0.0.0:8080"
+
+# Desactivar logging de Redis Streams (evita error "Connection refused")
+[monitoring]
+backend_interfaces_log_max_history = 0
+meta_log_max_history = 0
+gateway_frame_log_max_history = 0
+device_frame_log_max_history = 0
+per_gateway_frame_log_max_history = 0
+per_device_frame_log_max_history = 0
+device_event_log_max_history = 0
+per_device_event_log_max_history = 0

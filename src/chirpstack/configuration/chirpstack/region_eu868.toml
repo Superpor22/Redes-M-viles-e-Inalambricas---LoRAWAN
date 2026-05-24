@@ -1,0 +1,24 @@
+# EU868 region configuration for ChirpStack v4
+
+[[regions]]
+id = "eu868"
+description = "EU868"
+common_name = "EU868"
+
+  [regions.gateway]
+  force_gws_private = false
+
+    [regions.gateway.backend]
+    enabled = "mqtt"
+
+      [regions.gateway.backend.mqtt]
+      topic_prefix = "eu868"
+      server = "tcp://mosquitto:1883"
+      username = ""
+      password = ""
+      qos = 0
+      clean_session = true
+      client_id = ""
+      ca_cert = ""
+      tls_cert = ""
+      tls_key = ""

@@ -1,0 +1,27 @@
+# Configuración del Packet Forwarder Semtech UDP
+# ================================================
+
+# Gateway EUI64 (derivado del bladeRF serial)
+# Si se deja vacío, se autodetecta del bladeRF conectado.
+gateway_eui: ""
+
+# Network Server
+ns_host: "127.0.0.1"
+ns_port: 1700
+
+# Intervalo de keepalive PULL_DATA (segundos)
+pull_interval: 10.0
+
+# Plan de frecuencias EU868 (por ahora single-channel)
+frequency_plan:
+  region: EU868
+  channels:
+    - freq: 868.1
+      chan: 0
+    - freq: 868.3
+      chan: 1
+    - freq: 868.5
+      chan: 2
+  rx2:
+    freq: 869.525
+    datr: SF12BW125
